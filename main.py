@@ -12,11 +12,12 @@ import os
 
 def solve(data):
     total = 0
+    parse = int  # local binding: up to 250k even tokens to convert
     for token in data.split():
         # ASCII digits: '0' is 48, so the last byte's low bit is the
         # digit's parity, which is the integer's parity (sign aside).
         if not token[-1] & 1:
-            value = int(token)
+            value = parse(token)
             total += value * value
     return total
 
